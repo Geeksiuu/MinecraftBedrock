@@ -10,7 +10,7 @@ cd ~/server
 # ========== CONFIGURACIÓN =============== #
 # ======================================== #
 
-BEDROCK_URL="https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.131.1.zip"
+BEDROCK_URL="https://www.minecraft.net/bedrockdedicatedserver/bin-linux-preview/bedrock-server-1.26.20.20.zip"
 
 echo "📥 Descargando Bedrock Server..."
 wget -q "$BEDROCK_URL" -O bedrock.zip
@@ -31,18 +31,21 @@ echo "✅ Bedrock Server instalado correctamente."
 # ========= INSTALAR PLAYIT.GG =========== #
 # ======================================== #
 
-echo "📥 Instalando Playit.gg (repositorio oficial)..."
+echo "📥 Instalando Playit.gg (método actualizado)..."
 
-curl -SsL https://playit-cloud.github.io/ppa/key.gpg | \
-gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/playit.gpg >/dev/null
+# Nueva forma oficial (la que me diste)
+curl -SsL https://playit-cloud.github.io/ppa/key.gpg | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/playit.gpg >/dev/null
 
-echo "deb [signed-by=/etc/apt/trusted.gpg.d/playit.gpg] https://playit-cloud.github.io/ppa/data ./" \
-| sudo tee /etc/apt/sources.list.d/playit-cloud.list >/dev/null
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/playit.gpg] https://playit-cloud.github.io/ppa/data ./" | sudo tee /etc/apt/sources.list.d/playit-cloud.list
 
 sudo apt update -y
 sudo apt install -y playit
 
 echo "✅ Playit.gg instalado correctamente."
+
+# ======================================== #
+# ============ FINAL ===================== #
+# ======================================== #
 
 echo ""
 echo "🎉 Instalación completada."
